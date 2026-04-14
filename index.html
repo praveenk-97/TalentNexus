@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TalentNexus — Connecting Exceptional Talent | Belagavi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --w:#FFFFFF;--off:#F9F7F2;--cream:#F3EFE4;
+  --b950:#050D1F;--b900:#081428;--b800:#0C1E40;--b700:#112B5E;
+  --b600:#163880;--b500:#1D4EA0;--b400:#3468C0;
+  --b200:#A8C0F0;--b100:#D6E3FF;--b50:#EEF4FF;
+  --g700:#9A7020;--g500:#C49A2A;--g400:#D4AE40;--g300:#E8C96A;
+  --g100:#FAF5E0;--g50:#FFFDF5;
+  --gray7:#374151;--gray5:#6B7280;--gray3:#D1D5DB;--gray1:#F3F4F6;
+  --green:#15803D;--green-l:#DCFCE7;--red:#DC2626;--red-l:#FEE2E2;
+  --fd:'Playfair Display',serif;--fb:'Outfit',sans-serif;--fm:'DM Mono',monospace;
+  --sh-sm:0 1px 4px rgba(5,13,31,.07);
+  --sh:0 4px 16px rgba(5,13,31,.10);
+  --sh-md:0 8px 32px rgba(5,13,31,.12);
+  --sh-lg:0 20px 56px rgba(5,13,31,.15);
+  --sh-g:0 6px 24px rgba(196,154,42,.28);
+  --r:10px;--rl:18px;--rxl:26px;
+  --ease:.24s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--w);color:var(--b950);overflow-x:hidden;line-height:1.65}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button,input,select,textarea{font-family:var(--fb)}
+
+.container{max-width:1160px;margin:0 auto;padding:0 28px}
+section{padding:88px 0}
+
+/* TYPOGRAPHY */
+.display{font-family:var(--fd);font-size:clamp(2.4rem,5.2vw,4.6rem);font-weight:700;line-height:1.08;letter-spacing:-.02em}
+.display em{font-style:italic;color:var(--g400)}
+.display .outline{-webkit-text-stroke:2px rgba(255,255,255,.7);color:transparent}
+h2{font-family:var(--fd);font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:700;line-height:1.15;letter-spacing:-.01em}
+h3{font-family:var(--fd);font-size:1.12rem;font-weight:600;line-height:1.3}
+h4{font-size:.93rem;font-weight:600}
+.label{display:inline-flex;align-items:center;gap:8px;font-family:var(--fm);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--g500);margin-bottom:14px}
+.label::before{content:'';width:18px;height:1px;background:var(--g500);flex-shrink:0}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;font-weight:600;border-radius:var(--r);transition:var(--ease);white-space:nowrap;position:relative;overflow:hidden}
+.btn-lg{padding:14px 34px;font-size:.97rem;border-radius:12px}
+.btn-md{padding:11px 24px;font-size:.88rem}
+.btn-sm{padding:8px 18px;font-size:.8rem}
+.btn-gold{background:linear-gradient(135deg,var(--g500),var(--g400));color:var(--b900);box-shadow:var(--sh-g)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(196,154,42,.36)}
+.btn-blue{background:var(--b800);color:var(--w)}
+.btn-blue:hover{background:var(--b700);transform:translateY(-2px);box-shadow:var(--sh-md)}
+.btn-outline-w{background:transparent;color:var(--w);border:1.5px solid rgba(255,255,255,.35)}
+.btn-outline-w:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.65)}
+.btn-ghost{background:rgba(255,255,255,.1);color:var(--w);border:1.5px solid rgba(255,255,255,.22)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.45)}
+.btn-shimmer{background:linear-gradient(135deg,var(--g500),var(--g400));color:var(--b900)}
+.btn-shimmer::before{content:'';position:absolute;top:0;left:-100%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:shimmer 2.8s infinite}
+@keyframes shimmer{to{left:180%}}
+.nav-hire{background:transparent;color:rgba(255,255,255,.85);border:1.5px solid rgba(255,255,255,.3)}
+.nav-hire:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.65);color:var(--w)}
+#nav.solid .nav-hire{color:var(--b700);border-color:var(--b200);background:transparent}
+#nav.solid .nav-hire:hover{border-color:var(--b500);background:var(--b50);color:var(--b800)}
+
+/* TOAST */
+.toast-stack{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:9px}
+.toast{padding:12px 18px;border-radius:var(--r);font-size:.84rem;font-weight:500;display:flex;align-items:center;gap:8px;box-shadow:var(--sh-md);animation:toastIn .28s ease;max-width:295px}
+.toast.ok{background:var(--green-l);color:var(--green);border:1px solid #86EFAC}
+.toast.err{background:var(--red-l);color:var(--red);border:1px solid #FCA5A5}
+@keyframes toastIn{from{transform:translateX(20px);opacity:0}}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:900;transition:background var(--ease),box-shadow var(--ease)}
+#nav.solid{background:rgba(255,255,255,.97);backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--gray3)}
+.nav-inner{display:flex;align-items:center;gap:20px;padding:20px 0;transition:padding var(--ease)}
+#nav.solid .nav-inner{padding:13px 0}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0;font-family:var(--fd);font-size:1.35rem;font-weight:700;letter-spacing:-.01em;color:var(--w);transition:color var(--ease)}
+.logo span{color:var(--g400)}
+#nav.solid .logo{color:var(--b800)}
+.logo-mark{width:32px;height:32px;border-radius:7px;background:linear-gradient(135deg,var(--b800),var(--b500));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-mark svg{width:17px;height:17px;stroke:var(--g300);fill:none;stroke-width:2.2}
+.nav-links{display:flex;gap:26px;margin:0 auto}
+.nav-links a{font-size:.84rem;font-weight:500;color:rgba(255,255,255,.82);transition:color var(--ease)}
+.nav-links a:hover{color:var(--g300)}
+#nav.solid .nav-links a{color:var(--gray7)}
+#nav.solid .nav-links a:hover{color:var(--b800)}
+.nav-ctas{display:flex;gap:9px;flex-shrink:0}
+.hamburger{display:none;background:none;border:none;cursor:pointer;width:36px;height:36px;align-items:center;justify-content:center;flex-direction:column;gap:5px;flex-shrink:0}
+.hamburger span{display:block;width:20px;height:2px;border-radius:2px;background:rgba(255,255,255,.85);transition:var(--ease)}
+#nav.solid .hamburger span{background:var(--b800)}
+.mob-menu{display:none;flex-direction:column;background:var(--w);border-top:1px solid var(--gray3)}
+.mob-menu.open{display:flex}
+.mob-menu a{padding:13px 28px;font-size:.9rem;font-weight:500;color:var(--gray7);border-bottom:1px solid var(--gray1);transition:color var(--ease)}
+.mob-menu a:hover{color:var(--b700)}
+
+/* HERO */
+.hero{min-height:100vh;padding-top:80px;background:linear-gradient(160deg,var(--b950) 0%,var(--b800) 55%,var(--b600) 100%);display:flex;align-items:center;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 65% 55% at 75% 45%,rgba(196,154,42,.1),transparent),radial-gradient(ellipse 45% 50% at 12% 80%,rgba(29,78,160,.22),transparent);pointer-events:none}
+#pcanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.42;pointer-events:none}
+.hero-body{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;position:relative;z-index:2;padding:80px 0 64px}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:100px;padding:6px 16px;margin-bottom:22px;font-family:var(--fm);font-size:.69rem;letter-spacing:.11em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.dot-pulse{width:7px;height:7px;border-radius:50%;background:var(--g400);animation:blink 2.2s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{color:var(--w);margin-bottom:24px}
+.hero-sub{color:rgba(255,255,255,.68);font-size:1.02rem;line-height:1.78;margin-bottom:34px;max-width:450px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.ticker-wrap{padding-top:24px;border-top:1px solid rgba(255,255,255,.1);overflow:hidden;position:relative}
+.ticker-wrap::after{content:'';position:absolute;right:0;top:0;bottom:0;width:44px;background:linear-gradient(to left,var(--b800),transparent);pointer-events:none;z-index:1}
+.ticker-inner{display:flex;gap:38px;animation:tickAnim 22s linear infinite;white-space:nowrap}
+.ti{font-family:var(--fm);font-size:.67rem;letter-spacing:.08em;color:rgba(255,255,255,.4)}
+.ti b{color:var(--g300);font-weight:500}
+@keyframes tickAnim{to{transform:translateX(-50%)}}
+.hero-stats{display:flex;flex-direction:column;gap:13px}
+.hstat{background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.11);border-radius:var(--rl);padding:17px 20px;display:flex;align-items:center;gap:15px;backdrop-filter:blur(10px);transition:var(--ease);cursor:default}
+.hstat:hover{background:rgba(255,255,255,.11);transform:translateX(6px)}
+.hstat-ic{width:42px;height:42px;border-radius:9px;flex-shrink:0;background:linear-gradient(135deg,var(--g500),var(--g400));display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.hstat-n{font-family:var(--fd);font-size:1.55rem;font-weight:700;color:var(--w);line-height:1}
+.hstat-l{font-size:.72rem;color:rgba(255,255,255,.52);margin-top:2px}
+.tbadges{display:flex;flex-wrap:wrap;gap:8px;margin-top:3px}
+.tbadge{background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:5px 12px;font-size:.68rem;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:5px}
+.tbadge::before{content:'✓';color:var(--g300);font-weight:700}
+
+/* TRUST STRIP */
+.trust-strip{background:var(--b800);padding:17px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.trust-inner{display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap}
+.t-item{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.75);font-size:.8rem;font-weight:500}
+.t-item svg{width:16px;height:16px;stroke:var(--g400);fill:none;stroke-width:2;flex-shrink:0}
+.t-div{width:1px;height:14px;background:rgba(255,255,255,.15)}
+
+/* QUICK FORM */
+.qf{background:var(--b50);padding:80px 0}
+.qf-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:56px;align-items:start}
+.qf-copy h2{color:var(--b800);margin-bottom:14px}
+.qf-copy p{color:var(--gray5);font-size:.92rem;line-height:1.78;margin-bottom:26px}
+.vlist{display:flex;flex-direction:column;gap:11px}
+.vi{display:flex;align-items:flex-start;gap:11px;font-size:.87rem;color:var(--gray7);line-height:1.55}
+.vi-dot{width:20px;height:20px;border-radius:50%;flex-shrink:0;margin-top:1px;background:linear-gradient(135deg,var(--g500),var(--g400));display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700;color:var(--b900)}
+.form-card{background:var(--w);border-radius:var(--rxl);box-shadow:var(--sh-lg);border:1px solid var(--gray3);overflow:hidden}
+.ftabs{display:flex;border-bottom:1px solid var(--gray3);background:var(--gray1)}
+.ftab{flex:1;padding:14px 8px;font-size:.82rem;font-weight:600;cursor:pointer;text-align:center;background:none;border:none;color:var(--gray5);border-bottom:2.5px solid transparent;margin-bottom:-1px;transition:var(--ease)}
+.ftab:hover{color:var(--b600)}
+.ftab.on{color:var(--b800);border-bottom-color:var(--g500);background:var(--w)}
+.fpanel{padding:26px;display:none}.fpanel.on{display:block}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:13px}
+.fg:last-of-type{margin-bottom:0}
+.fg label{font-size:.73rem;font-weight:700;color:var(--b800);letter-spacing:.05em;text-transform:uppercase}
+.fg input,.fg select,.fg textarea{padding:10px 13px;border:1.5px solid var(--gray3);border-radius:var(--r);font-size:.87rem;color:var(--b950);background:var(--w);outline:none;transition:border-color .2s,box-shadow .2s}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--gray5)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--b400);box-shadow:0 0 0 3px rgba(52,104,192,.09)}
+.fg textarea{resize:vertical;min-height:74px}
+.fdrop{display:flex;align-items:center;gap:9px;padding:10px 13px;border:1.5px dashed var(--gray3);border-radius:var(--r);cursor:pointer;font-size:.82rem;color:var(--gray5);transition:var(--ease)}
+.fdrop:hover{border-color:var(--b400);background:var(--b50);color:var(--b700)}
+.fdrop svg{width:15px;height:15px;stroke:var(--g500);fill:none;flex-shrink:0}
+.fpicked{font-size:.74rem;color:var(--g700);margin-top:4px;min-height:14px}
+.fgo{width:100%;margin-top:10px;justify-content:center}
+
+/* SERVICES */
+.services{background:var(--w)}
+.sec-head{text-align:center;max-width:560px;margin:0 auto 52px}
+.sec-head p{color:var(--gray5);font-size:.93rem;margin-top:10px;line-height:1.72}
+.seg-tabs{display:flex;justify-content:center;width:fit-content;margin:0 auto 40px;background:var(--gray1);border:1px solid var(--gray3);border-radius:100px;padding:4px;gap:3px}
+.segtab{padding:9px 26px;font-size:.83rem;font-weight:600;background:none;border:none;cursor:pointer;color:var(--gray5);border-radius:100px;transition:var(--ease)}
+.segtab.on{background:var(--b800);color:var(--w);box-shadow:var(--sh-sm)}
+.spanel{display:none}.spanel.on{display:block}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.scard{background:var(--w);border:1px solid var(--gray3);border-radius:var(--rl);padding:26px 24px;transition:var(--ease);position:relative;overflow:hidden}
+.scard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2.5px;background:linear-gradient(to right,var(--b500),var(--b300));opacity:0;transition:opacity .28s}
+.scard.g::after{background:linear-gradient(to right,var(--g500),var(--g300))}
+.scard:hover{box-shadow:var(--sh-md);transform:translateY(-4px);border-color:var(--b100)}
+.scard:hover::after{opacity:1}
+.scard-ic{width:44px;height:44px;border-radius:10px;background:var(--b50);display:flex;align-items:center;justify-content:center;font-size:1.15rem;margin-bottom:16px}
+.scard.g .scard-ic{background:var(--g100)}
+.scard h3{font-size:.98rem;margin-bottom:8px;color:var(--b900)}
+.scard p{font-size:.82rem;color:var(--gray5);line-height:1.65}
+.stags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.stag{padding:3px 9px;border-radius:5px;font-size:.69rem;font-weight:600;background:var(--b50);color:var(--b700)}
+.scard.g .stag{background:var(--g100);color:var(--g700)}
+
+/* HOW IT WORKS */
+.how{background:var(--off);padding:88px 0}
+.how-head{text-align:center;max-width:530px;margin:0 auto 46px}
+.how-head p{color:var(--gray5);font-size:.92rem;margin-top:10px}
+.proc-panel{display:none}
+.proc-panel.on{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pstep{text-align:center;position:relative;padding-top:2px}
+.pstep:not(:last-child)::after{content:'';position:absolute;top:29px;left:calc(50% + 32px);width:calc(100% - 60px + 22px);height:1px;background:linear-gradient(to right,rgba(212,174,64,.55),rgba(212,174,64,.1))}
+.pnum{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--b800),var(--b500));color:var(--w);font-family:var(--fd);font-size:1.2rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 4px 16px rgba(11,30,64,.22)}
+.pstep h4{color:var(--b900);margin-bottom:7px}
+.pstep p{font-size:.8rem;color:var(--gray5);line-height:1.62;padding:0 8px}
+
+/* CAREERS */
+.careers{background:var(--w)}
+.careers-top{margin-bottom:26px}
+.jobs-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px;align-items:center}
+.jbar-i,.jbar-s{padding:10px 14px;border:1.5px solid var(--gray3);border-radius:var(--r);font-size:.83rem;background:var(--w);color:var(--b950);outline:none;transition:border-color .2s}
+.jbar-i{min-width:210px;flex:1}.jbar-i:focus,.jbar-s:focus{border-color:var(--b400)}
+.jgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.jcard{background:var(--w);border:1px solid var(--gray3);border-radius:var(--rl);padding:22px;transition:var(--ease);position:relative;overflow:hidden}
+.jcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--g500),var(--g300));opacity:0;transition:.25s}
+.jcard:hover{box-shadow:var(--sh-md);border-color:var(--b100)}.jcard:hover::before{opacity:1}
+.jcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.jcard-title{font-family:var(--fd);font-size:1.08rem;font-weight:700;color:var(--b900);margin-bottom:3px}
+.jcard-co{font-size:.79rem;color:var(--gray5)}
+.jcat{padding:3px 10px;border-radius:6px;font-size:.67rem;font-weight:700;letter-spacing:.05em;flex-shrink:0}
+.jcat-it{background:var(--b50);color:var(--b700);border:1px solid var(--b100)}
+.jcat-non{background:var(--g100);color:var(--g700);border:1px solid rgba(180,160,60,.3)}
+.jtags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.jtag{font-size:.72rem;color:var(--gray7);background:var(--gray1);padding:3px 8px;border-radius:5px}
+.jfoot{display:flex;align-items:center;justify-content:space-between}
+.jloc{display:flex;align-items:center;gap:4px;font-size:.76rem;color:var(--gray5)}
+.jloc svg{width:11px;height:11px;stroke:var(--g500);fill:none}
+.no-jobs{grid-column:1/-1;text-align:center;padding:52px 20px;color:var(--gray5)}
+.no-jobs a{color:var(--b600);font-weight:600}
+.jloading{grid-column:1/-1;text-align:center;padding:52px;color:var(--gray5);font-size:.88rem}
+
+/* APPLY MODAL */
+.mbg{position:fixed;inset:0;background:rgba(5,13,31,.58);backdrop-filter:blur(6px);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .26s}
+.mbg.open{opacity:1;pointer-events:all}
+.mbox{background:var(--w);border-radius:var(--rxl);padding:32px;width:100%;max-width:500px;max-height:88vh;overflow-y:auto;position:relative;box-shadow:var(--sh-lg);transform:translateY(12px);transition:transform .26s}
+.mbg.open .mbox{transform:none}
+.mclose{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:var(--gray1);border:none;cursor:pointer;color:var(--gray5);display:flex;align-items:center;justify-content:center;transition:var(--ease)}
+.mclose:hover{background:var(--red-l);color:var(--red)}
+.mbox h3{font-family:var(--fd);font-size:1.4rem;color:var(--b900);margin-bottom:4px}
+.msub{font-size:.82rem;color:var(--gray5);margin-bottom:22px;font-style:italic}
+
+/* WHY US */
+.why{background:var(--off)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.why-list{display:flex;flex-direction:column;gap:13px}
+.witem{display:flex;align-items:flex-start;gap:14px;padding:16px;border-radius:var(--rl);transition:background var(--ease);cursor:default}
+.witem:hover{background:rgba(255,255,255,.8)}
+.wic{width:40px;height:40px;border-radius:9px;flex-shrink:0;background:linear-gradient(135deg,var(--g500),var(--g400));display:flex;align-items:center;justify-content:center;font-size:.98rem}
+.witem h4{color:var(--b900);margin-bottom:4px}
+.witem p{font-size:.81rem;color:var(--gray5);line-height:1.62}
+.stat4{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.s4{background:var(--w);border:1px solid var(--gray3);border-radius:var(--rl);padding:28px 20px;text-align:center;box-shadow:var(--sh-sm);transition:var(--ease)}
+.s4:hover{box-shadow:var(--sh-md);transform:translateY(-2px);border-color:var(--b100)}
+.s4 .n{font-family:var(--fd);font-size:2.4rem;font-weight:700;color:var(--b800);line-height:1}
+.s4 .l{font-size:.78rem;color:var(--gray5);margin-top:6px;font-weight:500}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--w)}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tcard{background:var(--off);border:1px solid var(--gray3);border-radius:var(--rl);padding:28px;transition:var(--ease)}
+.tcard:hover{box-shadow:var(--sh-md);border-color:var(--b100);background:var(--w)}
+.tstars{color:var(--g500);font-size:.9rem;letter-spacing:2px;margin-bottom:12px}
+.tcard blockquote{font-size:.86rem;color:var(--gray7);line-height:1.72;font-style:italic;margin-bottom:16px}
+.tauthor{display:flex;align-items:center;gap:10px}
+.tav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--b800),var(--b400));color:var(--w);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:.88rem;font-weight:700;flex-shrink:0}
+.tname{font-weight:600;font-size:.85rem;color:var(--b900)}.trole{font-size:.74rem;color:var(--gray5);margin-top:1px}
+
+/* CONTACT */
+.contact{background:var(--off)}
+.clayout{max-width:680px;margin:0 auto}
+.cinfo h2{color:var(--b800);margin-bottom:12px}
+.cinfo>p{color:var(--gray5);font-size:.91rem;line-height:1.78;margin-bottom:30px}
+.ci-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.ci{display:flex;align-items:flex-start;gap:13px;margin-bottom:24px}
+.ci-dot{width:36px;height:36px;border-radius:8px;background:var(--b50);border:1px solid var(--b100);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ci-dot svg{width:15px;height:15px;stroke:var(--b600);fill:none;stroke-width:2}
+.ci h4{font-size:.82rem;color:var(--b900);margin-bottom:2px;font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+.ci p,.ci a{font-size:.82rem;color:var(--gray5);line-height:1.5}
+.ci a:hover{color:var(--b700)}
+.ccities{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.ccity{padding:5px 12px;border-radius:100px;font-size:.73rem;font-weight:600;background:var(--b50);color:var(--b700);border:1px solid var(--b100)}
+
+/* CTA BAND */
+.ctaband{background:linear-gradient(138deg,var(--b900) 0%,var(--b700) 100%);padding:80px 0;text-align:center;position:relative;overflow:hidden}
+.ctaband::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 70% at 50% 50%,rgba(196,154,42,.07),transparent);pointer-events:none}
+.ctaband::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(196,154,42,.4),transparent)}
+.ctaband>.container{position:relative;z-index:1}
+.ctaband h2{color:var(--w);margin-bottom:10px}
+.ctaband>.container>p{color:rgba(255,255,255,.6);font-size:.92rem;margin-bottom:13px}
+.cta-phone{display:block;font-family:var(--fd);font-size:1.45rem;font-weight:700;color:var(--g300);margin-bottom:30px;letter-spacing:.01em}
+.cta-phone:hover{color:var(--g400)}
+.brow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:var(--b950);padding:60px 0 28px;border-top:1px solid rgba(255,255,255,.04)}
+.fgrid{display:grid;grid-template-columns:1.9fr 1fr 1fr 1fr;gap:36px;margin-bottom:44px}
+.fbrand{font-family:var(--fd);font-size:1.3rem;color:var(--w);margin-bottom:10px;font-weight:700}
+.fbrand span{color:var(--g400)}
+.fdesc{font-size:.78rem;color:rgba(255,255,255,.4);line-height:1.72;margin-bottom:18px}
+.fcontacts a{display:flex;align-items:center;gap:7px;font-size:.77rem;color:rgba(255,255,255,.42);margin-bottom:7px;transition:color var(--ease)}
+.fcontacts a:hover{color:var(--g300)}
+.fcol h5{font-family:var(--fd);font-size:.9rem;color:rgba(255,255,255,.8);margin-bottom:14px;font-weight:600}
+.fcol a{display:block;font-size:.77rem;color:rgba(255,255,255,.4);margin-bottom:8px;transition:color var(--ease)}
+.fcol a:hover{color:var(--g300)}
+.fbar{border-top:1px solid rgba(255,255,255,.07);padding-top:22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.fbar p{font-size:.73rem;color:rgba(255,255,255,.27)}
+.fcities{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fcity{font-size:.65rem;color:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.09);border-radius:100px;padding:2px 8px}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  section{padding:72px 0}
+  .hero-body,.qf-grid,.why-grid{grid-template-columns:1fr}
+  .hero-stats{display:none}
+  .sgrid{grid-template-columns:1fr 1fr}
+  .tgrid{grid-template-columns:1fr 1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .nav-links,.nav-ctas{display:none}
+  .hamburger{display:flex}
+  .proc-panel.on{grid-template-columns:1fr 1fr}
+  .pstep:not(:last-child)::after{display:none}
+}
+@media(max-width:640px){
+  section{padding:56px 0}
+  .container{padding:0 18px}
+  .sgrid,.tgrid,.fgrid,.jgrid{grid-template-columns:1fr}
+  .stat4,.ci-grid{grid-template-columns:1fr}
+  .proc-panel.on{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+  .hero-ctas{flex-direction:column;align-items:flex-start}
+  .brow{flex-direction:column;align-items:center}
+  .trust-inner{gap:16px}
+  .t-div{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="toast-stack" id="toasts"></div>
+
+<!-- APPLY MODAL -->
+<div class="mbg" id="applyModal">
+  <div class="mbox">
+    <button class="mclose" onclick="closeModal()">✕</button>
+    <h3>Apply for Position</h3>
+    <p class="msub" id="mJobTitle">—</p>
+    <div class="fg"><label>Full Name *</label><input id="ap_name" type="text" placeholder="Your full name"/></div>
+    <div class="frow">
+      <div class="fg"><label>Email *</label><input id="ap_email" type="email" placeholder="you@email.com"/></div>
+      <div class="fg"><label>Phone *</label><input id="ap_phone" type="tel" placeholder="+91 XXXXX XXXXX"/></div>
+    </div>
+    <div class="fg"><label>Experience *</label>
+      <select id="ap_exp"><option value="">Select</option><option>Fresher</option><option>0–1 yr</option><option>1–3 yrs</option><option>3–6 yrs</option><option>6–10 yrs</option><option>10+ yrs</option></select>
+    </div>
+    <div class="fg"><label>Cover Note</label><textarea id="ap_cover" placeholder="Why are you the right fit?"></textarea></div>
+    <div class="fg"><label>Resume (PDF / DOC) *</label>
+      <label class="fdrop" for="ap_file">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Click to attach resume
+      </label>
+      <input type="file" id="ap_file" accept=".pdf,.doc,.docx" style="display:none" onchange="pickFile(this,'ap_fn')"/>
+      <div class="fpicked" id="ap_fn"></div>
+    </div>
+    <button class="btn btn-shimmer btn-lg fgo" onclick="submitApply()"><span id="ap_btxt">Submit Application</span></button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#home" class="logo">
+        <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        Talent<span>Nexus</span>
+      </a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#process">How It Works</a>
+        <a href="#careers">Open Roles</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-ctas">
+        <button class="btn btn-sm nav-hire" onclick="gotoForm('co')">Hire Talent</button>
+        <button class="btn btn-gold btn-sm" onclick="gotoForm('ca')">Upload Resume</button>
+      </div>
+      <button class="hamburger" onclick="toggleMob()" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mob-menu" id="mobMenu">
+      <a href="#services" onclick="closeMob()">Services</a>
+      <a href="#process" onclick="closeMob()">How It Works</a>
+      <a href="#careers" onclick="closeMob()">Open Roles</a>
+      <a href="#contact" onclick="closeMob()">Contact</a>
+      <a href="#quick-form" onclick="gotoForm('co');closeMob()">Hire Talent</a>
+      <a href="#quick-form" onclick="gotoForm('ca');closeMob()">Upload Resume</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <canvas id="pcanvas"></canvas>
+  <div class="container">
+    <div class="hero-body">
+      <div>
+        <div class="hero-badge"><span class="dot-pulse"></span>Belagavi's Premier Recruitment Firm</div>
+        <h1 class="display">Where <em>Exceptional</em><br>Talent Meets<br><span class="outline">Opportunity</span></h1>
+        <p class="hero-sub">TalentNexus connects top IT &amp; Non-IT professionals with India's leading organisations — quickly, reliably and at zero cost to candidates.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-shimmer btn-lg" onclick="gotoForm('ca')">Upload Your Resume</button>
+          <button class="btn btn-ghost btn-lg" onclick="gotoForm('co')">Hire Talent</button>
+        </div>
+        <div class="ticker-wrap">
+          <div class="ticker-inner">
+            <span class="ti"><b>IT</b> · Software Dev</span><span class="ti"><b>Non-IT</b> · HR &amp; Admin</span>
+            <span class="ti"><b>Finance</b> · Analysts</span><span class="ti"><b>Cloud</b> · DevOps</span>
+            <span class="ti"><b>Sales</b> · Business Dev</span><span class="ti"><b>Data</b> · AI &amp; ML</span>
+            <span class="ti"><b>Legal</b> · Compliance</span>
+            <span class="ti"><b>IT</b> · Software Dev</span><span class="ti"><b>Non-IT</b> · HR &amp; Admin</span>
+            <span class="ti"><b>Finance</b> · Analysts</span><span class="ti"><b>Cloud</b> · DevOps</span>
+            <span class="ti"><b>Sales</b> · Business Dev</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-ic">🏆</div><div><div class="hstat-n"><span class="count" data-to="500">0</span>+</div><div class="hstat-l">Placements in 2024</div></div></div>
+        <div class="hstat"><div class="hstat-ic">🏢</div><div><div class="hstat-n"><span class="count" data-to="120">0</span>+</div><div class="hstat-l">Partner Companies</div></div></div>
+        <div class="hstat"><div class="hstat-ic">⚡</div><div><div class="hstat-n"><span class="count" data-to="48">0</span>h</div><div class="hstat-l">Average Turnaround</div></div></div>
+        <div class="tbadges">
+          <div class="tbadge">ISO Certified</div><div class="tbadge">Background Verified</div>
+          <div class="tbadge">Pan-India Network</div><div class="tbadge">90-Day Guarantee</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="container">
+    <div class="trust-inner">
+      <div class="t-item"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>ISO 9001:2015 Certified</div>
+      <div class="t-div"></div>
+      <div class="t-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>48-hr Turnaround</div>
+      <div class="t-div"></div>
+      <div class="t-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/></svg>Background Verified Talent</div>
+      <div class="t-div"></div>
+      <div class="t-item"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>6 Major Cities</div>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK FORM -->
+<section class="qf" id="quick-form">
+  <div class="container">
+    <div class="qf-grid">
+      <div class="rv">
+        <div class="label">Get Started</div>
+        <h2>Ready to Connect?</h2>
+        <p>Whether you're a company looking for exceptional talent or a professional seeking your next opportunity — your journey starts here.</p>
+        <div class="vlist">
+          <div class="vi"><div class="vi-dot">✓</div>Free candidate sourcing for companies</div>
+          <div class="vi"><div class="vi-dot">✓</div>Profiles shortlisted within 48 hours</div>
+          <div class="vi"><div class="vi-dot">✓</div>IT &amp; Non-IT across all experience levels</div>
+          <div class="vi"><div class="vi-dot">✓</div>Resume shortlisted &amp; matched to live roles</div>
+          <div class="vi"><div class="vi-dot">✓</div>Belagavi · Pune · Bangalore · Mumbai · Hyderabad · Ahmedabad</div>
+        </div>
+      </div>
+      <div class="form-card rv d1">
+        <div class="ftabs">
+          <button class="ftab on" id="t_co" onclick="switchTab('co')">Hire Talent</button>
+          <button class="ftab" id="t_ca" onclick="switchTab('ca')">Find a Job</button>
+        </div>
+        <!-- Company -->
+        <div class="fpanel on" id="p_co">
+          <div class="frow"><div class="fg"><label>Company Name *</label><input id="c_co" type="text" placeholder="ABC Pvt. Ltd."/></div><div class="fg"><label>Contact Person *</label><input id="c_cp" type="text" placeholder="Full name"/></div></div>
+          <div class="frow"><div class="fg"><label>Email *</label><input id="c_em" type="email" placeholder="hr@company.com"/></div><div class="fg"><label>Phone *</label><input id="c_ph" type="tel" placeholder="+91 XXXXX XXXXX"/></div></div>
+          <div class="frow">
+            <div class="fg"><label>Industry</label><select id="c_in"><option value="">Select</option><option>IT / Software</option><option>Banking / Finance</option><option>Manufacturing</option><option>Healthcare</option><option>E-Commerce</option><option>Education</option><option>Real Estate</option><option>Other</option></select></div>
+            <div class="fg"><label>Hiring Type</label><select id="c_ht"><option value="">Select</option><option>Permanent</option><option>Contract</option><option>Freelance</option><option>Bulk Hiring</option></select></div>
+          </div>
+          <div class="frow"><div class="fg"><label>Positions</label><input id="c_np" type="number" min="1" placeholder="e.g. 5"/></div><div class="fg"><label>City</label><input id="c_lo" type="text" placeholder="Location"/></div></div>
+          <div class="fg"><label>Requirement Details</label><textarea id="c_de" placeholder="Role, required skills, experience level…"></textarea></div>
+          <button class="btn btn-blue btn-lg fgo" onclick="submitCompany()"><span id="c_bt">Send Enquiry</span></button>
+        </div>
+        <!-- Candidate -->
+        <div class="fpanel" id="p_ca">
+          <div class="frow"><div class="fg"><label>Full Name *</label><input id="ca_nm" type="text" placeholder="Your name"/></div><div class="fg"><label>Phone *</label><input id="ca_ph" type="tel" placeholder="+91 XXXXX XXXXX"/></div></div>
+          <div class="frow"><div class="fg"><label>Email *</label><input id="ca_em" type="email" placeholder="you@email.com"/></div><div class="fg"><label>Current City *</label><input id="ca_ci" type="text" placeholder="City"/></div></div>
+          <div class="frow">
+            <div class="fg"><label>Category *</label><select id="ca_ca"><option value="">Select</option><option>IT / Software</option><option>Data &amp; Analytics</option><option>Cloud / DevOps</option><option>HR / Admin</option><option>Finance / Accounts</option><option>Sales / BD</option><option>Operations</option><option>Legal</option><option>Other</option></select></div>
+            <div class="fg"><label>Experience</label><select id="ca_ex"><option value="">Select</option><option>Fresher</option><option>0–1 yr</option><option>1–3 yrs</option><option>3–6 yrs</option><option>6–10 yrs</option><option>10+ yrs</option></select></div>
+          </div>
+          <div class="frow"><div class="fg"><label>Current CTC (LPA)</label><input id="ca_cc" type="text" placeholder="e.g. 4.5"/></div><div class="fg"><label>Expected CTC (LPA)</label><input id="ca_ec" type="text" placeholder="e.g. 7"/></div></div>
+          <div class="fg"><label>Key Skills</label><input id="ca_sk" type="text" placeholder="React, Node.js, SQL…"/></div>
+          <div class="fg"><label>Resume (PDF / DOC) *</label>
+            <label class="fdrop" for="ca_file"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Attach your resume</label>
+            <input type="file" id="ca_file" accept=".pdf,.doc,.docx" style="display:none" onchange="pickFile(this,'ca_fn')"/>
+            <div class="fpicked" id="ca_fn"></div>
+          </div>
+          <button class="btn btn-shimmer btn-lg fgo" onclick="submitCandidate()"><span id="ca_bt">Submit Profile</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="sec-head rv"><div class="label">What We Do</div><h2>Recruitment Across Every Domain</h2><p>From cutting-edge technology roles to core business functions — we source, screen and deliver the right fit.</p></div>
+    <div class="seg-tabs rv d1">
+      <button class="segtab on" id="sv_it" onclick="switchSvc('it')">IT Roles</button>
+      <button class="segtab" id="sv_no" onclick="switchSvc('no')">Non-IT Roles</button>
+    </div>
+    <div class="spanel on" id="sp_it">
+      <div class="sgrid">
+        <div class="scard rv"><div class="scard-ic">💻</div><h3>Software Development</h3><p>Full-stack, backend and frontend engineers across modern frameworks and languages.</p><div class="stags"><span class="stag">React</span><span class="stag">Node.js</span><span class="stag">Java</span><span class="stag">Python</span></div></div>
+        <div class="scard rv d1"><div class="scard-ic">📊</div><h3>Data &amp; Analytics</h3><p>Data scientists, ML engineers and BI analysts powering data-driven decisions.</p><div class="stags"><span class="stag">AI/ML</span><span class="stag">Power BI</span><span class="stag">SQL</span></div></div>
+        <div class="scard rv d2"><div class="scard-ic">☁️</div><h3>Cloud &amp; DevOps</h3><p>AWS, Azure and GCP specialists for modern infrastructure management.</p><div class="stags"><span class="stag">AWS</span><span class="stag">Kubernetes</span><span class="stag">CI/CD</span></div></div>
+        <div class="scard rv d3"><div class="scard-ic">🔐</div><h3>Cybersecurity</h3><p>Security analysts, pen testers and compliance specialists.</p><div class="stags"><span class="stag">VAPT</span><span class="stag">SOC</span><span class="stag">ISO 27001</span></div></div>
+        <div class="scard rv d1"><div class="scard-ic">📱</div><h3>Mobile Development</h3><p>iOS, Android and cross-platform app developers for consumer and enterprise.</p><div class="stags"><span class="stag">Flutter</span><span class="stag">Swift</span><span class="stag">Kotlin</span></div></div>
+        <div class="scard rv d2"><div class="scard-ic">🎨</div><h3>Product &amp; UX</h3><p>Product managers and UX designers aligning technology with business goals.</p><div class="stags"><span class="stag">Figma</span><span class="stag">Agile</span><span class="stag">OKRs</span></div></div>
+      </div>
+    </div>
+    <div class="spanel" id="sp_no">
+      <div class="sgrid">
+        <div class="scard g rv"><div class="scard-ic">👥</div><h3>HR &amp; Administration</h3><p>HR managers, talent acquisition, payroll and admin professionals at all levels.</p><div class="stags"><span class="stag">HRBP</span><span class="stag">Payroll</span><span class="stag">TA</span></div></div>
+        <div class="scard g rv d1"><div class="scard-ic">💰</div><h3>Finance &amp; Accounts</h3><p>CFOs, analysts, accountants and auditors across BFSI and corporate.</p><div class="stags"><span class="stag">CA</span><span class="stag">SAP FICO</span><span class="stag">GST</span></div></div>
+        <div class="scard g rv d2"><div class="scard-ic">📈</div><h3>Sales &amp; Business Dev</h3><p>Sales managers, BDMs and key account managers driving revenue growth.</p><div class="stags"><span class="stag">B2B</span><span class="stag">SaaS</span><span class="stag">BD</span></div></div>
+        <div class="scard g rv d3"><div class="scard-ic">⚙️</div><h3>Operations &amp; Supply</h3><p>Logistics, procurement and warehouse managers for seamless operations.</p><div class="stags"><span class="stag">SCM</span><span class="stag">Lean</span><span class="stag">ERP</span></div></div>
+        <div class="scard g rv d1"><div class="scard-ic">⚖️</div><h3>Legal &amp; Compliance</h3><p>Corporate lawyers and compliance officers ensuring regulatory alignment.</p><div class="stags"><span class="stag">Corp Law</span><span class="stag">GDPR</span><span class="stag">IP</span></div></div>
+        <div class="scard g rv d2"><div class="scard-ic">🎓</div><h3>Education &amp; Training</h3><p>Academic professionals, corporate trainers and L&amp;D managers.</p><div class="stags"><span class="stag">L&amp;D</span><span class="stag">EdTech</span><span class="stag">Training</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="process">
+  <div class="container">
+    <div class="how-head rv"><div class="label">Our Process</div><h2>Simple, Transparent &amp; Effective</h2><p>A clear step-by-step process for both companies hiring and candidates seeking their next opportunity.</p></div>
+    <div class="seg-tabs rv d1" style="background:var(--off)">
+      <button class="segtab on" id="hw_co" onclick="switchHow('co')">For Companies</button>
+      <button class="segtab" id="hw_ca" onclick="switchHow('ca')">For Candidates</button>
+    </div>
+    <div class="proc-panel on" id="pp_co">
+      <div class="pstep"><div class="pnum">1</div><h4>Share Requirement</h4><p>Fill our quick form with your hiring needs and role details.</p></div>
+      <div class="pstep"><div class="pnum">2</div><h4>Candidate Sourcing</h4><p>We source and screen from our 10,000+ verified talent pool.</p></div>
+      <div class="pstep"><div class="pnum">3</div><h4>Shortlist &amp; Present</h4><p>Curated shortlist delivered within 48 hours with detailed profiles.</p></div>
+      <div class="pstep"><div class="pnum">4</div><h4>Hire &amp; Onboard</h4><p>Interview coordination, negotiations and end-to-end onboarding support.</p></div>
+    </div>
+    <div class="proc-panel" id="pp_ca">
+      <div class="pstep"><div class="pnum">1</div><h4>Upload Resume</h4><p>Submit your profile with skills, experience and salary expectations.</p></div>
+      <div class="pstep"><div class="pnum">2</div><h4>Profile Review</h4><p>A consultant reviews and matches you with the right opportunities.</p></div>
+      <div class="pstep"><div class="pnum">3</div><h4>Interview Prep</h4><p>Company insights and salary benchmarks to fully prepare you.</p></div>
+      <div class="pstep"><div class="pnum">4</div><h4>Placement &amp; Support</h4><p>Get placed with 90-day post-placement support for a smooth start.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREERS -->
+<section class="careers" id="careers">
+  <div class="container">
+    <div class="careers-top rv"><div class="label">Open Roles</div><h2>Current Opportunities</h2><p style="color:var(--gray5);font-size:.88rem;margin-top:6px">Browse live positions across IT and Non-IT domains. New roles added weekly.</p></div>
+    <div class="jobs-bar rv d1">
+      <input type="text" class="jbar-i" id="job_q" placeholder="🔍  Search roles, skills…" oninput="filterJobs()"/>
+      <select class="jbar-s" id="job_cat" onchange="filterJobs()"><option value="">All Categories</option><option value="IT">IT Roles</option><option value="Non-IT">Non-IT Roles</option></select>
+      <select class="jbar-s" id="job_city" onchange="filterJobs()"><option value="">All Cities</option><option>Belagavi</option><option>Pune</option><option>Bangalore</option><option>Mumbai</option><option>Hyderabad</option><option>Ahmedabad</option></select>
+    </div>
+    <div class="jgrid" id="jobsGrid"><div class="jloading">⏳  Loading positions…</div></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="rv">
+        <div class="label">Why TalentNexus</div>
+        <h2 style="margin-bottom:28px">Trusted by Companies &amp;<br>Professionals Alike</h2>
+        <div class="why-list">
+          <div class="witem"><div class="wic">🎯</div><div><h4>Precision Matching</h4><p>We match culture, skills and long-term fit — not just CVs to job descriptions.</p></div></div>
+          <div class="witem"><div class="wic">⚡</div><div><h4>Speed You Can Count On</h4><p>Shortlisted candidates delivered within 48 hours of your requirement submission.</p></div></div>
+          <div class="witem"><div class="wic">🛡️</div><div><h4>90-Day Guarantee</h4><p>If a placement doesn't work within 90 days, we replace at zero extra cost.</p></div></div>
+          <div class="witem"><div class="wic">🌐</div><div><h4>Pan-India Reach</h4><p>Active talent network across Belagavi, Pune, Bangalore, Mumbai, Hyderabad and Ahmedabad.</p></div></div>
+        </div>
+      </div>
+      <div class="stat4 rv d1">
+        <div class="s4"><div class="n"><span class="cnt" data-to="500">0</span>+</div><div class="l">Placements in 2024</div></div>
+        <div class="s4"><div class="n"><span class="cnt" data-to="120">0</span>+</div><div class="l">Partner Companies</div></div>
+        <div class="s4"><div class="n"><span class="cnt" data-to="8">0</span></div><div class="l">Years Experience</div></div>
+        <div class="s4"><div class="n"><span class="cnt" data-to="95">0</span>%</div><div class="l">Client Satisfaction</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="sec-head rv"><div class="label">Testimonials</div><h2>What Our Clients Say</h2></div>
+    <div class="tgrid">
+      <div class="tcard rv"><div class="tstars">★★★★★</div><blockquote>"Delivered three outstanding React developers within two days. The quality was remarkable — exactly what we needed."</blockquote><div class="tauthor"><div class="tav">RS</div><div><div class="tname">Rahul Sharma</div><div class="trole">CTO · TechVenture, Pune</div></div></div></div>
+      <div class="tcard rv d1"><div class="tstars">★★★★★</div><blockquote>"TalentNexus matched us with a senior finance professional in under 48 hours. Their screening process is genuinely thorough."</blockquote><div class="tauthor"><div class="tav">AM</div><div><div class="tname">Anita Mathur</div><div class="trole">HR Head · FinServe Ltd., Pune</div></div></div></div>
+      <div class="tcard rv d2"><div class="tstars">★★★★★</div><blockquote>"As a fresher, TalentNexus guided my resume and got me placed in a top MNC within three weeks. Incredible support."</blockquote><div class="tauthor"><div class="tav">AK</div><div><div class="tname">Arjun Kulkarni</div><div class="trole">Software Engineer · Hyderabad</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="clayout rv">
+      <div class="cinfo">
+        <div class="label">Get in Touch</div>
+        <h2>Let's Talk</h2>
+        <p>Whether you need to hire talent or find your next opportunity — our team responds within hours.</p>
+        <div class="ci-grid">
+          <div class="ci"><div class="ci-dot"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.69 12a19.79 19.79 0 01-3.04-8.56A2 2 0 013.64 1.27h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.91 8.9a16 16 0 006.09 6.09l.98-.98a2 2 0 012.11-.45c.907.34 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div><div><h4>Phone</h4><a href="tel:+918277795844">+91 82777 95844</a></div></div>
+          <div class="ci"><div class="ci-dot"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><h4>Email</h4><a href="mailto:info@talentnexus.co.in">info@talentnexus.co.in</a></div></div>
+          <div class="ci"><div class="ci-dot"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><h4>Address</h4><p>Mahantesh Nagar, Kanbargi Road,<br>Belagavi – 590016, Karnataka</p></div></div>
+          <div class="ci"><div class="ci-dot"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><h4>Working Hours</h4><p>Mon – Sat: 9:00 AM – 7:00 PM</p></div></div>
+        </div>
+        <div class="ccities"><span class="ccity">📍 Belagavi</span><span class="ccity">📍 Pune</span><span class="ccity">📍 Bangalore</span><span class="ccity">📍 Mumbai</span><span class="ccity">📍 Hyderabad</span><span class="ccity">📍 Ahmedabad</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="ctaband">
+  <div class="container">
+    <div class="label" style="color:var(--g300);justify-content:center;margin-bottom:16px">Start Today</div>
+    <h2>Your Next Opportunity Is One Step Away</h2>
+    <p>Reach us directly — we respond within hours, not days.</p>
+    <a href="tel:+918277795844" class="cta-phone">+91 82777 95844</a>
+    <div class="brow">
+      <button class="btn btn-ghost btn-lg" onclick="gotoForm('co')">Hire Talent</button>
+      <button class="btn btn-shimmer btn-lg" onclick="gotoForm('ca')">Upload Resume</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="fgrid">
+      <div>
+        <div class="fbrand">Talent<span>Nexus</span></div>
+        <p class="fdesc">Belagavi's premier recruitment firm connecting exceptional talent with India's leading organisations since 2016.</p>
+        <div class="fcontacts"><a href="tel:+918277795844">📞 +91 82777 95844</a><a href="mailto:info@talentnexus.co.in">✉ info@talentnexus.co.in</a><a>📍 Mahantesh Nagar, Kanbargi Road, Belagavi – 590016</a></div>
+        <div class="fcities"><span class="fcity">Belagavi</span><span class="fcity">Pune</span><span class="fcity">Bangalore</span><span class="fcity">Mumbai</span><span class="fcity">Hyderabad</span><span class="fcity">Ahmedabad</span></div>
+      </div>
+      <div class="fcol"><h5>Services</h5><a href="#services">IT Recruitment</a><a href="#services">Non-IT Recruitment</a><a href="#services">Permanent Staffing</a><a href="#services">Contract Staffing</a><a href="#services">Bulk Hiring</a></div>
+      <div class="fcol"><h5>Quick Links</h5><a href="#process">How It Works</a><a href="#careers">Open Roles</a><a href="#why">Why TalentNexus</a><a href="#contact">Contact Us</a></div>
+      <div class="fcol"><h5>For Candidates</h5><a href="#quick-form" onclick="switchTab('ca')">Upload Resume</a><a href="#careers">Browse Jobs</a><a href="#process" onclick="switchHow('ca')">Candidate Process</a><a href="#contact">Register Interest</a></div>
+    </div>
+    <div class="fbar"><p>© 2025 TalentNexus Placement Services. All rights reserved.</p><p>ISO 9001:2015 Certified · Belagavi, Karnataka</p></div>
+  </div>
+</footer>
+
+<script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxehYRwhUpPkN0g5n-s2mte9ZolNaC2N5BlmUASsoXx0_oPYDaigJaMoPnh3ZunO-T5/exec';
+
+/* NAV */
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => navEl.classList.toggle('solid', window.scrollY > 50), {passive:true});
+function toggleMob(){ document.getElementById('mobMenu').classList.toggle('open'); }
+function closeMob(){ document.getElementById('mobMenu').classList.remove('open'); }
+document.addEventListener('click', e => { if(!navEl.contains(e.target)) closeMob(); });
+
+/* PARTICLES */
+(function(){
+  const c = document.getElementById('pcanvas'), ctx = c.getContext('2d');
+  let W, H, pts;
+  function resize(){ W=c.width=c.parentElement.offsetWidth; H=c.height=c.parentElement.offsetHeight; }
+  function mkPts(){ pts=Array.from({length:52},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.26,vy:(Math.random()-.5)*.26,r:Math.random()*1.5+.4})); }
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of pts){
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(196,154,42,.5)'; ctx.fill();
+    }
+    for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.sqrt(dx*dx+dy*dy);
+      if(d<115){ ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y); ctx.strokeStyle=`rgba(196,154,42,${.14*(1-d/115)})`; ctx.lineWidth=.65; ctx.stroke(); }
+    }
+    requestAnimationFrame(frame);
+  }
+  window.addEventListener('resize', resize, {passive:true}); resize(); mkPts(); frame();
+})();
+
+/* REVEAL */
+const rvObs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){x.target.classList.add('in');rvObs.unobserve(x.target);} }), {threshold:.08});
+document.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
+
+/* COUNTERS */
+function animCount(el){
+  const t=+el.dataset.to, s=t/60; let c=0;
+  const ti=setInterval(()=>{ c=Math.min(c+s,t); el.textContent=Math.floor(c); if(c>=t)clearInterval(ti); },18);
+}
+const cntObs = new IntersectionObserver(e => e.forEach(x => {
+  if(x.isIntersecting){ x.target.querySelectorAll('.count,.cnt').forEach(animCount); cntObs.unobserve(x.target); }
+}), {threshold:.25});
+document.querySelectorAll('.hero-stats,.stat4').forEach(el => cntObs.observe(el));
+
+/* TABS */
+function switchTab(tab){
+  ['co','ca'].forEach(t=>{ document.getElementById('t_'+t)?.classList.toggle('on',t===tab); document.getElementById('p_'+t)?.classList.toggle('on',t===tab); });
+}
+function switchSvc(tab){
+  ['it','no'].forEach(t=>{ document.getElementById('sv_'+t)?.classList.toggle('on',t===tab); document.getElementById('sp_'+t)?.classList.toggle('on',t===tab); });
+}
+function switchHow(tab){
+  ['co','ca'].forEach(t=>{ document.getElementById('hw_'+t)?.classList.toggle('on',t===tab); document.getElementById('pp_'+t)?.classList.toggle('on',t===tab); });
+}
+function switchContact(tab){
+  ['eq','cb'].forEach(t=>{ document.getElementById('ct_'+t)?.classList.toggle('on',t===tab); document.getElementById('cp_'+t)?.classList.toggle('on',t===tab); });
+}
+function gotoForm(tab){ switchTab(tab); document.getElementById('quick-form').scrollIntoView({behavior:'smooth',block:'start'}); }
+
+/* TOAST */
+function toast(msg,ok=true){
+  const el=document.createElement('div'); el.className='toast '+(ok?'ok':'err'); el.textContent=(ok?'✓  ':'✕  ')+msg;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(()=>{ el.style.cssText='opacity:0;transition:.3s'; setTimeout(()=>el.remove(),320); },3800);
+}
+
+/* HELPERS */
+const v = id => document.getElementById(id)?.value?.trim()||'';
+function pickFile(inp,lbl){ document.getElementById(lbl).textContent=inp.files[0]?'📎  '+inp.files[0].name:''; }
+function setBtn(id,t){ const e=document.getElementById(id); if(e)e.textContent=t; }
+function clr(...ids){ ids.forEach(id=>{ const e=document.getElementById(id); if(e)e.value=''; }); }
+async function toB64(f){ return new Promise((r,j)=>{ const rd=new FileReader(); rd.onload=()=>r(rd.result.split(',')[1]); rd.onerror=j; rd.readAsDataURL(f); }); }
+async function apiPost(d){
+  if(SCRIPT_URL==='PASTE_YOUR_APPS_SCRIPT_URL_HERE'){ await new Promise(r=>setTimeout(r,650)); return{result:'success'}; }
+  return (await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(d)})).json();
+}
+
+/* FORMS */
+async function submitCompany(){
+  if(!v('c_co')||!v('c_cp')||!v('c_em')||!v('c_ph')){toast('Please fill all required fields.',false);return;}
+  setBtn('c_bt','Sending…');
+  try{ await apiPost({type:'company_enquiry',timestamp:new Date().toISOString(),company:v('c_co'),contact:v('c_cp'),email:v('c_em'),phone:v('c_ph'),industry:v('c_in'),hiringType:v('c_ht'),positions:v('c_np'),location:v('c_lo'),desc:v('c_de')}); toast("Enquiry sent! We'll be in touch within 24 hours."); clr('c_co','c_cp','c_em','c_ph','c_in','c_ht','c_np','c_lo','c_de'); }
+  catch{ toast('Something went wrong. Please try again.',false); }
+  setBtn('c_bt','Send Enquiry');
+}
+async function submitCandidate(){
+  if(!v('ca_nm')||!v('ca_ph')||!v('ca_em')){toast('Please fill all required fields.',false);return;}
+  const fi=document.getElementById('ca_file'); if(!fi.files[0]){toast('Please attach your resume.',false);return;}
+  setBtn('ca_bt','Uploading…');
+  try{ const b64=await toB64(fi.files[0]); await apiPost({type:'candidate',timestamp:new Date().toISOString(),name:v('ca_nm'),phone:v('ca_ph'),email:v('ca_em'),location:v('ca_ci'),category:v('ca_ca'),experience:v('ca_ex'),currentCtc:v('ca_cc'),expectedCtc:v('ca_ec'),skills:v('ca_sk'),resumeBase64:b64,resumeFileName:fi.files[0].name}); toast('Profile submitted! Our team will contact you soon.'); clr('ca_nm','ca_ph','ca_em','ca_ci','ca_ca','ca_ex','ca_cc','ca_ec','ca_sk'); fi.value=''; document.getElementById('ca_fn').textContent=''; }
+  catch{ toast('Something went wrong. Please try again.',false); }
+  setBtn('ca_bt','Submit Profile');
+}
+async function submitEnquiry(){
+  if(!v('eq_nm')||!v('eq_em')){toast('Please fill your name and email.',false);return;}
+  setBtn('eq_bt','Sending…');
+  try{ await apiPost({type:'general_enquiry',timestamp:new Date().toISOString(),name:v('eq_nm'),email:v('eq_em'),phone:v('eq_ph'),enquiryType:v('eq_ty'),message:v('eq_ms')}); toast("Message sent! We'll reply shortly."); clr('eq_nm','eq_em','eq_ph','eq_ty','eq_ms'); }
+  catch{ toast('Something went wrong. Please try again.',false); }
+  setBtn('eq_bt','Send Message');
+}
+async function submitCallback(){
+  if(!v('cb_nm')||!v('cb_ph')){toast('Please enter your name and phone.',false);return;}
+  setBtn('cb_bt','Requesting…');
+  try{ await apiPost({type:'callback_request',timestamp:new Date().toISOString(),name:v('cb_nm'),phone:v('cb_ph'),time:v('cb_ti'),regarding:v('cb_re')}); toast("Call back requested! We'll call you soon."); clr('cb_nm','cb_ph','cb_ti','cb_re'); }
+  catch{ toast('Something went wrong. Please try again.',false); }
+  setBtn('cb_bt','Request Call Back');
+}
+
+/* MODAL */
+let _jid='',_jt='';
+function openApply(id,t){ _jid=id;_jt=t; document.getElementById('mJobTitle').textContent=t; document.getElementById('applyModal').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(){ document.getElementById('applyModal').classList.remove('open'); document.body.style.overflow=''; }
+document.getElementById('applyModal').addEventListener('click',e=>{ if(e.target.id==='applyModal')closeModal(); });
+async function submitApply(){
+  if(!v('ap_name')||!v('ap_email')||!v('ap_phone')||!v('ap_exp')){toast('Please fill all required fields.',false);return;}
+  const fi=document.getElementById('ap_file'); if(!fi.files[0]){toast('Please attach your resume.',false);return;}
+  setBtn('ap_btxt','Submitting…');
+  try{ const b64=await toB64(fi.files[0]); await apiPost({type:'job_application',timestamp:new Date().toISOString(),jobId:_jid,jobTitle:_jt,name:v('ap_name'),email:v('ap_email'),phone:v('ap_phone'),experience:v('ap_exp'),cover:v('ap_cover'),resumeBase64:b64,resumeFileName:fi.files[0].name}); toast("Application submitted! We'll be in touch soon."); closeModal(); clr('ap_name','ap_email','ap_phone','ap_exp','ap_cover'); fi.value=''; document.getElementById('ap_fn').textContent=''; }
+  catch{ toast('Something went wrong. Please try again.',false); }
+  setBtn('ap_btxt','Submit Application');
+}
+
+/* JOBS — admin manages via Google Sheets "Jobs" tab */
+const SAMPLE_JOBS = [
+  {id:'J001',title:'Senior React Developer',company:'TechCorp India',category:'IT',location:'Bangalore',type:'Permanent',exp:'3–6 yrs',salary:'₹12–18 LPA',tags:['React','TypeScript','Node.js']},
+  {id:'J002',title:'HR Manager',company:'FinServe Ltd.',category:'Non-IT',location:'Pune',type:'Permanent',exp:'5–8 yrs',salary:'₹8–12 LPA',tags:['Recruitment','HRBP','Payroll']},
+  {id:'J003',title:'DevOps Engineer',company:'CloudBase Systems',category:'IT',location:'Hyderabad',type:'Permanent',exp:'2–5 yrs',salary:'₹10–16 LPA',tags:['AWS','Kubernetes','CI/CD']},
+  {id:'J004',title:'Accounts Manager',company:'Buildtech Corp',category:'Non-IT',location:'Belagavi',type:'Permanent',exp:'4–7 yrs',salary:'₹6–10 LPA',tags:['GST','Tally','CA']},
+  {id:'J005',title:'Data Scientist',company:'Analytics Hub',category:'IT',location:'Mumbai',type:'Permanent',exp:'2–5 yrs',salary:'₹14–22 LPA',tags:['Python','ML','Tableau']},
+  {id:'J006',title:'Sales Manager',company:'GrowthX Partners',category:'Non-IT',location:'Ahmedabad',type:'Permanent',exp:'4–8 yrs',salary:'₹9–14 LPA',tags:['B2B','SaaS','BD']},
+];
+let allJobs=[];
+async function loadJobs(){
+  if(SCRIPT_URL==='PASTE_YOUR_APPS_SCRIPT_URL_HERE'){allJobs=SAMPLE_JOBS;renderJobs(allJobs);return;}
+  try{ const d=await(await fetch(SCRIPT_URL+'?action=getJobs')).json(); allJobs=d.jobs?.length?d.jobs:SAMPLE_JOBS; }
+  catch{allJobs=SAMPLE_JOBS;}
+  renderJobs(allJobs);
+}
+function renderJobs(jobs){
+  const g=document.getElementById('jobsGrid');
+  if(!jobs.length){g.innerHTML='<div class="no-jobs">No positions match your search.<br><a href="#quick-form">Register your profile</a> and we\'ll notify you when a match arrives.</div>';return;}
+  g.innerHTML=jobs.map(j=>`
+    <div class="jcard">
+      <div class="jcard-top"><div><div class="jcard-title">${j.title}</div><div class="jcard-co">${j.company||''}</div></div>
+      <span class="jcat ${j.category==='IT'?'jcat-it':'jcat-non'}">${j.category}</span></div>
+      <div class="jtags">
+        ${j.exp?`<span class="jtag">⏱ ${j.exp}</span>`:''}
+        ${j.type?`<span class="jtag">📋 ${j.type}</span>`:''}
+        ${j.salary?`<span class="jtag">💰 ${j.salary}</span>`:''}
+        ${(j.tags||[]).map(t=>`<span class="jtag">${t}</span>`).join('')}
+      </div>
+      <div class="jfoot">
+        <div class="jloc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>${j.location||''}</div>
+        <button class="btn btn-gold btn-sm" onclick="openApply('${j.id}','${j.title.replace(/'/g,"\\'")}')">Apply Now →</button>
+      </div>
+    </div>`).join('');
+}
+function filterJobs(){
+  const q=document.getElementById('job_q').value.toLowerCase(), cat=document.getElementById('job_cat').value, city=document.getElementById('job_city').value;
+  renderJobs(allJobs.filter(j=>(!q||j.title.toLowerCase().includes(q)||(j.tags||[]).some(t=>t.toLowerCase().includes(q)))&&(!cat||j.category===cat)&&(!city||j.location===city)));
+}
+loadJobs();
+</script>
+</body>
+</html>
